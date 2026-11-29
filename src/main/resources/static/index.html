@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>Candidates | Talent Desk</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Talent Desk home">
+        <span class="brand-mark" aria-hidden="true">T</span>
+        <span>talent<span class="brand-light">desk</span></span>
+      </a>
+      <span class="topbar-label">Recruitment workspace</span>
+    </header>
+
+    <main>
+      <section class="page-heading" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">PEOPLE</p>
+          <h1 id="page-title">Candidates</h1>
+          <p class="page-description">Build relationships and keep your candidate pipeline moving.</p>
+        </div>
+        <button class="button button-primary" id="new-candidate" type="button">
+          <span aria-hidden="true">+</span> Add candidate
+        </button>
+      </section>
+
+      <div class="notice" id="notice" role="alert" hidden></div>
+
+      <section class="panel filters-panel" aria-label="Search and filter candidates">
+        <form id="search-form">
+          <div class="search-row">
+            <label class="search-field">
+              <span class="sr-only">Search candidates</span>
+              <span class="search-icon" aria-hidden="true">⌕</span>
+              <input name="search" type="search" placeholder="Search name, email, role or skill">
+            </label>
+            <button class="button button-primary search-button" type="submit">Search</button>
+            <button class="button button-quiet" id="clear-filters" type="button">Clear</button>
+          </div>
+
+          <div class="filter-row">
+            <label>
+              <span>Current role</span>
+              <input name="role" type="text" placeholder="e.g. Product Designer">
+            </label>
+            <label>
+              <span>Location</span>
+              <input name="location" type="text" placeholder="e.g. Bengaluru">
+            </label>
+            <label>
+              <span>Skill</span>
+              <input name="skill" type="text" placeholder="e.g. Java">
+            </label>
+            <label>
+              <span>Status</span>
+              <select name="status">
+                <option value="">All statuses</option>
+                <option value="APPLIED">Applied</option>
+                <option value="SCREENING">Screening</option>
+                <option value="INTERVIEW">Interview</option>
+                <option value="OFFER">Offer</option>
+                <option value="HIRED">Hired</option>
+                <option value="REJECTED">Rejected</option>
+              </select>
+            </label>
+            <label class="experience-filter">
+              <span>Min. experience</span>
+              <input name="minimumExperience" type="number" min="0" max="80" placeholder="Any">
+            </label>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel candidates-panel" aria-labelledby="candidate-list-title">
+        <div class="panel-heading">
+          <div>
+            <h2 id="candidate-list-title">Candidate list</h2>
+            <p id="result-summary" class="muted">Loading candidates...</p>
+          </div>
+          <span class="page-size-label">20 per page</span>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Candidate</th>
+                <th scope="col">Current role</th>
+                <th scope="col">Location</th>
+                <th scope="col">Experience</th>
+                <th scope="col">Status</th>
+                <th scope="col"><span class="sr-only">Actions</span></th>
+              </tr>
+            </thead>
+            <tbody id="candidate-rows">
+              <tr><td class="empty-state" colspan="6">Loading candidates...</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="pagination">
+          <span id="page-summary" class="muted">Page 1 of 1</span>
+          <div class="pagination-actions">
+            <button class="button button-outline" id="previous-page" type="button" disabled>Previous</button>
+            <button class="button button-outline" id="next-page" type="button" disabled>Next</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>Candidate information is stored in your local recruitment workspace.</footer>
+  </div>
+
+  <dialog id="candidate-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-header">
+      <div>
+        <p class="eyebrow">CANDIDATE DETAILS</p>
+        <h2 id="dialog-title">Add candidate</h2>
+      </div>
+      <button class="icon-button" id="close-dialog" type="button" aria-label="Close dialog">×</button>
+    </div>
+    <form id="candidate-form">
+      <div class="form-grid">
+        <label>
+          <span>First name <b>*</b></span>
+          <input name="firstName" required maxlength="80" autocomplete="given-name">
+        </label>
+        <label>
+          <span>Last name <b>*</b></span>
+          <input name="lastName" required maxlength="80" autocomplete="family-name">
+        </label>
+        <label class="form-span">
+          <span>Email <b>*</b></span>
+          <input name="email" type="email" required maxlength="254" autocomplete="email">
+        </label>
+        <label>
+          <span>Phone</span>
+          <input name="phone" type="tel" maxlength="30" autocomplete="tel">
+        </label>
+        <label>
+          <span>Current role <b>*</b></span>
+          <input name="currentRole" required maxlength="120">
+        </label>
+        <label>
+          <span>Location</span>
+          <input name="location" maxlength="120">
+        </label>
+        <label>
+          <span>Years of experience <b>*</b></span>
+          <input name="yearsOfExperience" type="number" min="0" max="80" required>
+        </label>
+        <label>
+          <span>Status <b>*</b></span>
+          <select name="status" required>
+            <option value="APPLIED">Applied</option>
+            <option value="SCREENING">Screening</option>
+            <option value="INTERVIEW">Interview</option>
+            <option value="OFFER">Offer</option>
+            <option value="HIRED">Hired</option>
+            <option value="REJECTED">Rejected</option>
+          </select>
+        </label>
+        <label class="form-span">
+          <span>Skills</span>
+          <textarea name="skills" rows="3" maxlength="500" placeholder="Add skills separated by commas"></textarea>
+        </label>
+      </div>
+      <p class="form-error" id="form-error" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button class="button button-quiet" id="cancel-dialog" type="button">Cancel</button>
+        <button class="button button-primary" id="save-candidate" type="submit">Save candidate</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
